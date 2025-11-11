@@ -1,1 +1,159 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+// Cria o tema Material 3
+$my-theme: mat.define-theme((
+  color: (
+    theme-type: light,
+    primary: mat.$cyan-palette,
+    tertiary: mat.$orange-palette, // substitui "secondary"
+  ),
+  density: (
+    scale: 0
+  ),
+  typography: (
+    brand-family: 'Roboto',
+  ),
+));
+
+// Aplica o tema globalmente (cria as CSS vars)
+:root {
+  @include mat.all-component-themes($my-theme);
+}
+
+// Estilos globais
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+}
+
+/* Remove o fundo preto interno do snackbar */
+.mat-mdc-snack-bar-container.custom-snack-bar .mat-mdc-snackbar-surface {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Define o estilo do conteúdo (nosso componente SnackBarComponent) */
+.custom-snack-bar .snack-bar-container {
+  background-color: #323232; /* ou a cor que quiser */
+  color: #fff;
+  border-radius: 6px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Exemplo de cores por tipo */
+.custom-snack-bar .snack-bar-container.success {
+  background-color: #4caf50;
+}
+
+.custom-snack-bar .snack-bar-container.error {
+  background-color: #f44336;
+}
+
+.custom-snack-bar .snack-bar-container.info {
+  background-color: #2196f3;
+}
+
+.cdk-overlay-container {
+  z-index: 2000 !important;
+}
+
+.mat-mdc-snack-bar-container {
+  z-index: 2100 !important;
+}
+
+.form-container {
+  max-width: 480px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .full {
+      width: 100%;
+    }
+  }
+}
+
+.list-container {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .search-field {
+    width: 300px;
+  }
+
+  .table {
+    width: 100%;
+
+    th {
+      background: #f5f5f5;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background: #f0f0f0;
+    }
+  }
+}
+
+body.dark-theme {
+  background-color: #121212;
+  color: #fff;
+
+  .mat-toolbar {
+    background: #1f1f1f !important;
+  }
+
+  .app-sidenav {
+    background: #1f1f1f !important;
+    color: #fff;
+  }
+
+  a.active {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+
+.icon-edit {
+  color: #a2830b;
+}
+
+.icon-trash {
+  color: #dc0202;
+}
+
+.mat-drawer {
+  border-top-right-radius: 0 !important;
+}
+
+.mat-drawer {
+  border-bottom-right-radius: 0 !important;
+}
+
+.color-logo {
+  color: #E0B86B;
+}
+
+
+

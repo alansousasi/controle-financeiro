@@ -1,0 +1,12 @@
+<div class="snack-bar-container" [ngClass]="[data.type, visible ? 'show' : 'hide']">
+  <mat-icon *ngIf="data.type === 'success'">check_circle</mat-icon>
+  <mat-icon *ngIf="data.type === 'error'">error</mat-icon>
+  <mat-icon *ngIf="data.type === 'info'">info</mat-icon>
+
+  <span class="message">{{ data.message }}</span>
+
+  <button *ngIf="data.actionText" mat-button (click)="action()">{{ data.actionText }}</button>
+  <button mat-icon-button class="close-btn" (click)="close()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>

@@ -1,0 +1,62 @@
+<div class="sidebar-header">
+  <img src="favicon.ico" alt="Logo SCFP" class="logo" />
+</div>
+
+<mat-divider></mat-divider>
+
+<!-- Itens simples -->
+<mat-nav-list>
+  <a
+    mat-list-item
+    *ngFor="let item of menuItems"
+    [routerLink]="item.route"
+    routerLinkActive="active"
+    [routerLinkActiveOptions]="{ exact: true }"
+    (click)="onMenuItemClick()"
+  >
+    <mat-icon>{{ item.icon }}</mat-icon>
+    <span *ngIf="!collapsed">{{ item.label }}</span>
+  </a>
+</mat-nav-list>
+
+<!-- Submenus -->
+<div class="submenu" *ngFor="let menu of subMenus">
+  <button
+    mat-list-item
+    (click)="toggleSubMenu(menu)"
+    [class.active]="isSubMenuActive(menu) || menu.open"
+  >
+    <mat-icon>{{ menu.icon }}</mat-icon>
+    <span *ngIf="!collapsed">{{ menu.label }}</span>
+    <mat-icon class="arrow" *ngIf="!collapsed">
+      {{ menu.open ? 'expand_less' : 'expand_more' }}
+    </mat-icon>
+  </button>
+
+  <div class="submenu-items" *ngIf="menu.open && !collapsed">
+    <a
+      mat-list-item
+      *ngFor="let sub of menu.items"
+      [routerLink]="sub.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="onSubMenuClick(menu, sub)"
+    >
+      <mat-icon>arrow_right</mat-icon>
+      <span>{{ sub.label }}</span>
+    </a>
+  </div>
+</div>
+
+<!-- Ações -->
+<mat-nav-list>
+  <a mat-list-item (click)="toggleTheme()">
+    <mat-icon>brightness_4</mat-icon>
+    <span *ngIf="!collapsed">Modo Escuro</span>
+  </a>
+
+  <a mat-list-item (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span *ngIf="!collapsed">Sair</span>
+  </a>
+</mat-nav-list>

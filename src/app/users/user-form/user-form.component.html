@@ -1,0 +1,36 @@
+<div class="form-container">
+  <h2>{{ editing ? 'Editar Usuário' : 'Novo Usuário' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Nome</mat-label>
+      <input matInput formControlName="name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Data de Nascimento</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="dataNascimento" readonly>
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Perfil</mat-label>
+      <mat-select formControlName="perfil" [compareWith]="comparePerfis">
+        <mat-option *ngFor="let perfil of perfis" [value]="perfil">
+          {{ perfil.nome }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" type="submit">
+      {{ editing ? 'Atualizar' : 'Salvar' }}
+    </button>
+    <button mat-button type="button" (click)="goBack()">Cancelar</button>
+  </form>
+</div>

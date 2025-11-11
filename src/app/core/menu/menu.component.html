@@ -1,0 +1,29 @@
+<mat-toolbar color="primary">
+  <ng-container *ngFor="let item of menuItems">
+    <!-- Se houver filhos, cria um submenu -->
+    <ng-container *ngIf="item.children; else singleLink">
+      <button mat-button [matMenuTriggerFor]="menuRef">
+        <mat-icon *ngIf="item.icon">{{ item.icon }}</mat-icon>
+        {{ item.label }}
+      </button>
+
+      <mat-menu #menuRef="matMenu">
+        <button mat-menu-item
+          *ngFor="let child of item.children"
+          [routerLink]="child.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }">
+          {{ child.label }}
+        </button>
+      </mat-menu>
+    </ng-container>
+
+    <!-- Caso contrário, apenas um botão simples -->
+    <ng-template #singleLink>
+      <button mat-button [routerLink]="item.path">
+        <mat-icon *ngIf="item.icon">{{ item.icon }}</mat-icon>
+        {{ item.label }}
+      </button>
+    </ng-template>
+  </ng-container>
+</mat-toolbar>

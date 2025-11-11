@@ -1,0 +1,211 @@
+/* === SIDEBAR BASE === */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background-color: #0b0b0b;
+  color: #e5c16a; /* dourado padrão */
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+  overflow: hidden;
+}
+
+.sidebar.collapsed {
+  width: 80px;
+}
+
+/* === CABEÇALHO COM LOGO === */
+.sidebar-header {
+  background-color: #151413;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  height: 80px;
+  border-bottom: 1px solid #2a2827;
+  cursor: pointer;
+}
+
+.sidebar-header .logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4)) brightness(1.3);
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.sidebar-header:hover .logo {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6)) brightness(1.6);
+}
+
+/* === SUBMENUS (Botão Pai) === */
+.submenu button.mat-list-item {
+  color: #e5c16a !important;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.submenu button.mat-list-item:hover {
+  background-color: #2b2521;
+  color: #ffe083 !important;
+  border: none !important;
+}
+
+/* === RECOLHIMENTO === */
+.sidebar.collapsed .mat-list-item span,
+.sidebar.collapsed .submenu-items span {
+  display: none;
+}
+
+.sidebar.collapsed .submenu-items {
+  display: none;
+}
+
+.sidebar.collapsed .submenu button.mat-list-item .arrow {
+  display: none;
+}
+
+.submenu-items {
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+/* ====== CORES E HOVER GERAL (MAT-LIST) ====== */
+:host ::ng-deep .mat-nav-list,
+:host ::ng-deep .mat-list,
+:host ::ng-deep .mat-mdc-list {
+  --mat-list-list-item-label-text-color: #E0B86B;
+  --mat-list-list-item-icon-color: #E0B86B;
+  --mdc-list-list-item-label-text-color: #E0B86B;
+}
+
+/* Remove todas as bordas horizontais (divisórias) dos itens de lista */
+:host ::ng-deep .mat-list-item,
+:host ::ng-deep .mat-mdc-list-item {
+    border: 0px !important;
+}
+
+/* Ícones e textos padrão */
+:host ::ng-deep .mat-list-item mat-icon,
+:host ::ng-deep .mat-mdc-list-item mat-icon {
+  color: #E0B86B !important;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+:host ::ng-deep .mat-mdc-list-item .mdc-list-item__primary-text,
+:host ::ng-deep .mat-list-item .mat-line {
+  color: #E0B86B !important;
+  transition: color 0.3s ease;
+}
+
+/* Hover comum (INCLUSÃO DO ARREDONDAMENTO) */
+:host ::ng-deep .mat-list-item:hover,
+:host ::ng-deep .mat-mdc-list-item:hover {
+  background-color: #2b2622 !important;
+  color: #ffe083 !important;
+  border-radius: 4px; /* <--- ARREDONDAMENTO ADICIONADO AQUI */
+}
+
+/* Hover nos ícones */
+:host ::ng-deep .mat-list-item:hover mat-icon,
+:host ::ng-deep .mat-mdc-list-item:hover mat-icon {
+  color: #ffe083 !important;
+  transform: scale(1.1);
+}
+
+/* Zera o outline/borda de foco padrão em todos os mat-list-item */
+:host ::ng-deep .mat-list-item:focus,
+:host ::ng-deep .mat-mdc-list-item:focus {
+  outline: none !important;
+  border: none !important;
+}
+
+/* ====== 1. DESTAQUE ATIVO: ITENS PRINCIPAIS (Simples) ====== */
+/* Se aplica a itens simples que estão ativos (ex: Início). */
+:host ::ng-deep a.mat-list-item.active,
+:host ::ng-deep a.mat-mdc-list-item.active {
+  background-color: #3a322a !important;
+  border-left: 4px solid #E0B86B !important;
+  color: #E0B86B !important;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+/* ====== 2. DESTAQUE ATIVO: SUBMENU PAI (Aberto/Com Filho Ativo) ====== */
+/* Aplicado via [class.active]="isSubMenuActive(menu) || menu.open" */
+:host ::ng-deep .submenu button.active,
+:host ::ng-deep .submenu button.mat-list-item.active,
+:host ::ng-deep .submenu button.mat-mdc-list-item.active {
+  background-color: #3a322a !important;
+  border: none !important; /* Sem borda lateral no PAI */
+  border-radius: 0 !important;
+  color: #E0B86B !important;
+  font-weight: 600;
+}
+
+/* Garante que o ícone do botão pai ativo seja dourado */
+:host ::ng-deep .submenu button.active mat-icon {
+  color: #E0B86B !important;
+  transform: scale(1.03);
+}
+
+/* ====== 3. SUBMENU ITENS (Filhos) - Estilos Base ====== */
+
+.submenu-items a.mat-list-item,
+.submenu-items a.mat-mdc-list-item {
+  padding-left: 40px;
+  font-size: 0.9rem;
+  color: #c9b176 !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border-radius: 0 !important;
+}
+
+/* Hover no submenu filho */
+.submenu-items a.mat-list-item:hover,
+.submenu-items a.mat-mdc-list-item:hover {
+  background-color: #1f1b19;
+  color: #ffd700 !important;
+}
+
+/* Ícones dos submenus não ativos */
+.submenu-items a.mat-list-item mat-icon,
+.submenu-items a.mat-mdc-list-item mat-icon {
+  color: #c9b176 !important;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+/* ====== 4. DESTAQUE ATIVO: ITEM FILHO (Máxima Prioridade) ====== */
+/* Esta regra garante o destaque visual do link ativo via routerLinkActive. */
+:host ::ng-deep .submenu-items a.mat-list-item.active,
+:host ::ng-deep .submenu-items a.mat-mdc-list-item.active {
+  background-color: #1f1b18 !important;
+  color: #E0B86B !important;
+  font-weight: 600 !important;
+
+  /* Borda dourada EXCLUSIVA e Arredondamento */
+  border-left: 4px solid #E0B86B !important;
+  padding-left: 36px !important;
+  border-radius: 4px;
+}
+
+/* Força o background-color e border-radius do content wrapper (para correção do Material) */
+:host ::ng-deep .submenu-items a.mat-list-item.active .mat-list-item-content,
+:host ::ng-deep .submenu-items a.mat-mdc-list-item.active .mdc-list-item__content {
+    background-color: #1f1b18 !important;
+    border-radius: 4px;
+}
+
+/* Garante que o ícone do item filho ativo seja dourado */
+:host ::ng-deep .submenu-items a.mat-list-item.active mat-icon,
+:host ::ng-deep .submenu-items a.mat-mdc-list-item.active mat-icon {
+  color: #E0B86B !important;
+  transform: translateX(3px);
+}
+
+/* Garante que o texto primário interno também receba cor */
+:host ::ng-deep .submenu-items a.mat-list-item.active .mat-line,
+:host ::ng-deep .submenu-items a.mat-mdc-list-item.active .mdc-list-item__primary-text {
+  color: #E0B86B !important;
+}

@@ -1,0 +1,41 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;       // importante para ocupar a tela inteira
+  overflow: hidden;   // previne scroll indesejado
+  box-sizing: border-box;
+}
+
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;       // ocupa toda a tela
+  overflow: hidden;    // impede scroll vertical do body
+}
+
+.table-wrapper {
+  flex: 1 1 auto;      // ocupa o espaço disponível
+  overflow-y: auto;    // scroll apenas aqui
+}
+
+/* styles.scss */
+.submenu-item.mat-list-item {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding-left: 16px;
+}
+
+.submenu-items {
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  animation: slideDown 0.25s ease;
+}
+
+.submenu-items .mat-mdc-list-item::before,
+.submenu-items .mat-mdc-list-item::after {
+  content: none !important;
+  border: none !important;
+}
+
